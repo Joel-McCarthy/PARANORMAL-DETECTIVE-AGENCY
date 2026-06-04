@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profiel — P.D.A</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .pr-nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 2rem;border-bottom:1px solid var(--border);background:var(--bg-sidebar);}
+    .pr-logo{display:flex;align-items:center;gap:.5rem;text-decoration:none;}
+    .pr-logo-t{font-family:var(--f-title);font-size:.9rem;color:var(--amber);letter-spacing:.12em;display:block;}
+    .pr-logo-s{font-family:var(--f-mono);font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);display:block;}
+    .pr-hamburger{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:4px;}
+    .pr-hamburger span{display:block;width:22px;height:2px;background:var(--amber);}
+    .pr-page{padding:2.5rem 3rem;}
+    .pr-header{display:flex;align-items:flex-start;gap:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border);margin-bottom:0;}
+    .pr-photo{background:#f0ead8;padding:.5rem .5rem 2rem;box-shadow:3px 5px 18px rgba(0,0,0,.6);transform:rotate(-2.5deg);flex-shrink:0;width:110px;}
+    .pr-photo-img{width:100%;aspect-ratio:3/4;overflow:hidden;}
+    .pr-photo-img img{width:100%;height:100%;object-fit:cover;display:block;}
+    .pr-photo-img .img-placeholder{width:100%;height:100%;}
+    .pr-info{flex:1;padding-top:.3rem;}
+    .pr-title{font-family:var(--f-mono);font-size:1.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text);margin-bottom:.3rem;}
+    .pr-rank{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:.7rem;border-bottom:2px solid var(--amber);display:inline-block;padding-bottom:.1rem;}
+    .pr-xp-bar{height:4px;background:var(--border-mid);border-radius:2px;overflow:hidden;margin-bottom:.3rem;max-width:300px;}
+    .pr-xp-fill{height:100%;background:linear-gradient(to right,var(--amber),var(--amber-lt));width:63%;}
+    .pr-xp-text{font-family:var(--f-mono);font-size:.6rem;color:var(--text-muted);}
+    .pr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin:2.5rem 0;}
+    .pr-stat{background:#0e0b08;padding:1.4rem 2rem;}
+    .pr-stat-label{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:.3rem;}
+    .pr-stat-val{font-family:var(--f-mono);font-size:2rem;color:var(--amber);line-height:1;}
+    .pr-stat-sub{font-size:1rem;color:var(--text-muted);}
+    .pr-badges-title{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);padding-bottom:.5rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem;display:block;}
+    .pr-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:560px;}
+    .pr-badge{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1.5rem 1rem;background:#0e0b08;border:1px solid var(--border);cursor:pointer;transition:all var(--ease);}
+    .pr-badge:hover{border-color:var(--amber);box-shadow:0 0 18px var(--amber-glow);}
+    .pr-badge-hex{width:76px;height:76px;background:linear-gradient(135deg,#3a2800,#1a1008);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:var(--amber);}
+    .pr-badge-name{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);text-align:center;}
+  </style>
+</head>
+<body>
+<nav class="pr-nav">
+  <a href="index.html" class="pr-logo">
+    <svg width="32" height="32" viewBox="0 0 60 60" fill="none"><polygon points="30,4 56,50 4,50" stroke="#c8851a" stroke-width="2.5" fill="none"/><ellipse cx="30" cy="37" rx="10" ry="6.5" stroke="#c8851a" stroke-width="1.8" fill="none"/><circle cx="30" cy="37" r="3" fill="#c8851a"/></svg>
+    <div><span class="pr-logo-t">P.D.A</span><span class="pr-logo-s">Paranormal Detective Agency</span></div>
+  </a>
+  <a href="dossiers.html" class="btn-back">← Terug</a>
+  <button class="pr-hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="pr-page">
+  <div class="pr-header">
+    <div class="pr-photo">
+      <div class="pr-photo-img img-symbol"><img src="images/foto-detective.png" alt="Detective" loading="lazy" onerror="this.style.display='none'"></div>
+    </div>
+    <div class="pr-info">
+      <div class="pr-title">Detective</div>
+      <div class="pr-rank">Rank: Onderzoeker</div>
+      <div class="pr-xp-bar"><div class="pr-xp-fill"></div></div>
+      <div class="pr-xp-text">3150 / 5000 XP</div>
+    </div>
+  </div>
+  <div class="pr-stats">
+    <div class="pr-stat"><span class="pr-stat-label">Dossiers Opgelost</span><div class="pr-stat-val">12</div></div>
+    <div class="pr-stat"><span class="pr-stat-label">Verhaalfragmenten</span><div class="pr-stat-val">18 <span class="pr-stat-sub">/ 32</span></div></div>
+    <div class="pr-stat"><span class="pr-stat-label">Geheimen Ontdekt</span><div class="pr-stat-val">3</div></div>
+  </div>
+  <span class="pr-badges-title">Badges</span>
+  <div class="pr-badges">
+    <div class="pr-badge"><div class="pr-badge-hex">🔐</div><div class="pr-badge-name">Cryptgraaf</div></div>
+    <div class="pr-badge"><div class="pr-badge-hex">👁️</div><div class="pr-badge-name">Paranormaal Expert</div></div>
+    <div class="pr-badge"><div class="pr-badge-hex">🔎</div><div class="pr-badge-name">Master Investigator</div></div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

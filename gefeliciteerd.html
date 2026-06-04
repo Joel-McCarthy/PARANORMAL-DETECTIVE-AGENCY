@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gefeliciteerd! — P.D.A</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body{display:flex;align-items:center;justify-content:center;min-height:100vh;}
+    .gf{text-align:center;padding:2rem;max-width:580px;width:100%;}
+    .gf-t{font-family:var(--f-mono);font-size:3rem;letter-spacing:.5em;text-transform:uppercase;color:var(--amber);text-shadow:0 0 40px var(--amber-glow);margin-bottom:.4rem;}
+    .gf-s{color:var(--text-muted);font-style:italic;margin-bottom:2rem;font-size:.95rem;}
+    .gf-img{width:100%;max-width:520px;margin:0 auto 1.8rem;display:block;}
+    .gf-img img{width:100%;display:block;}
+    .gf-u{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.3rem;}
+    .gf-r{color:var(--text-muted);font-style:italic;margin-bottom:2rem;font-size:.9rem;}
+    .gf-b{display:flex;gap:1rem;justify-content:center;}
+  </style>
+</head>
+<body>
+<div class="gf">
+  <h1 class="gf-t">Gefeliciteerd!</h1>
+  <p class="gf-s">Je hebt het mysterie opgelost.</p>
+  <div class="gf-img"><img src="images/foto-kist.png" alt="Schatkist" onerror="this.style.display='none'"></div>
+  <span class="gf-u">Nieuw Verhaalfragment Ontgrendeld</span>
+  <p class="gf-r">Lees verder om meer te ontdekken...</p>
+  <div class="gf-b">
+    <a href="verhaallijn.html" class="btn btn-primary">Lees Verhaal →</a>
+    <a href="dossiers.html" class="btn btn-ghost">Terug naar Dossiers</a>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

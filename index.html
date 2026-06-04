@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P.D.A — Paranormal Detective Agency</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="home-wrapper">
+  <main class="home-main">
+
+    <div class="home-topbar">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Zoek dossiers..." aria-label="Zoek dossiers">
+    </div>
+
+    <a href="dossier-detail.html" class="featured-case">
+      <div class="fc-badge">Featured Case</div>
+      <span class="fc-new">Nieuw</span>
+      <div class="fc-photo-wrap">
+        <img src="images/foto-watertoren.png" alt="Het Verdwenen Kamp"
+          style="width:100%;max-width:340px;display:block;filter:drop-shadow(3px 5px 18px rgba(0,0,0,.7));"
+          onerror="this.style.display='none'">
+      </div>
+      <div class="fc-info">
+        <h2>Het Verdwenen Kamp</h2>
+        <p>Een zomerkamp in de bossen is spoorloos verdwenen. Alleen vreemde tekens zijn achtergebleven op de bomen rondom de kampplaats.</p>
+        <div class="fc-cta">Open Dossier →</div>
+      </div>
+    </a>
+
+    <a href="dossiers.html" class="section-tab" style="text-decoration:none;cursor:pointer;display:inline-block;">Alle Dossiers</a>
+    <div class="home-pol-grid">
+
+      <a href="dossier-detail.html" class="home-pol-card">
+        <div class="home-pol-inner">
+          <div class="home-pol-clip"></div>
+          <div class="home-pol-img img-forest">
+            <img src="images/foto-licht.png" alt="Het Vreemde Licht" loading="lazy" onerror="this.style.display='none'">
+          </div>
+        </div>
+        <div class="home-pol-info">
+          <span class="home-pol-num">#01</span>
+          <span class="home-pol-title">Het Vreemde Licht</span>
+        </div>
+      </a>
+
+      <a href="dossier-detail.html" class="home-pol-card">
+        <div class="home-pol-inner" style="transform:rotate(1deg);">
+          <div class="home-pol-clip"></div>
+          <div class="home-pol-img img-cellar">
+            <img src="images/foto-kelder.png" alt="De Kabbelende Kelder" loading="lazy" onerror="this.style.display='none'">
+          </div>
+        </div>
+        <div class="home-pol-info">
+          <span class="home-pol-num">#02</span>
+          <span class="home-pol-title">De Kabbelende Kelder</span>
+        </div>
+      </a>
+
+      <a href="dossier-detail.html" class="home-pol-card">
+        <div class="home-pol-inner" style="transform:rotate(-1deg);">
+          <div class="home-pol-clip"></div>
+          <div class="home-pol-img img-camp">
+            <img src="images/foto-watertoren.png" alt="Het Verdwenen Kamp" loading="lazy" onerror="this.style.display='none'">
+          </div>
+        </div>
+        <div class="home-pol-info">
+          <span class="home-pol-num">#03</span>
+          <span class="home-pol-title">Het Verdwenen Kamp</span>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <aside class="home-sidebar">
+    <div class="sidebar-top-actions">
+      <a href="#" class="nav-bell" title="Meldingen"></a>
+      <a href="profiel.html" class="nav-profile-btn">👤 Profiel ▾</a>
+    </div>
+    <div class="sidebar-logo-area">
+      <svg class="pda-emblem-svg" viewBox="0 0 60 60" fill="none">
+        <polygon points="30,4 56,50 4,50" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <ellipse cx="30" cy="37" rx="10" ry="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <circle cx="30" cy="37" r="3" fill="currentColor"/>
+        <line x1="16" y1="37" x2="20" y2="37" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="40" y1="37" x2="44" y2="37" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span class="sidebar-logo-title">P.D.A</span>
+      <span class="sidebar-logo-sub">Paranormal Detective Agency</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dossiers.html" class="active"><span class="nav-icon">📁</span> Dossiers</a>
+      <a href="verhaallijn.html"><span class="nav-icon">🔍</span> Ontdekkingen</a>
+      <a href="progressie.html"><span class="nav-icon">⌛</span> Progressie</a>
+      <a href="notities.html"><span class="nav-icon">📋</span> Notities</a>
+      <a href="instellingen.html"><span class="nav-icon">⚙️</span> Instellingen</a>
+    </nav>
+    <div class="sidebar-progress">
+      <div class="sp-card">
+        <span class="sp-label">Totale Progressie</span>
+        <span class="sp-pct">42%</span>
+        <div class="sp-bar"><div class="sp-bar-fill" style="width:42%;"></div></div>
+        <a href="progressie.html" class="btn btn-dark w-full" style="font-size:.65rem;padding:.45rem 1rem;margin-top:.4rem;">Bekijk Progressie</a>
+      </div>
+    </div>
+  </aside>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

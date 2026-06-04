@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jouw Verhaal — P.D.A</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .vhl{min-height:100vh;position:relative;overflow:hidden;}
+    .vhl-bg{position:absolute;inset:0;background:#0a0807;}
+    .vhl-bg img{width:100%;height:100%;object-fit:cover;opacity:.2;filter:blur(3px);}
+    .vhl-c{position:relative;z-index:1;padding:1.5rem 3rem 3rem;}
+    .vhl-t{font-family:var(--f-mono);font-size:2.4rem;letter-spacing:.4em;text-transform:uppercase;color:var(--text);text-align:center;margin-bottom:.4rem;}
+    .vhl-s{text-align:center;color:var(--text-muted);font-style:italic;font-size:.9rem;margin-bottom:2.5rem;line-height:1.5;}
+    .vhl-tl{display:flex;align-items:center;justify-content:center;margin-bottom:2.5rem;position:relative;}
+    .vhl-tl-line{position:absolute;top:19px;left:5%;right:5%;height:2px;background:linear-gradient(to right,transparent,var(--border-mid) 15%,var(--border-mid) 85%,transparent);}
+    .vhl-dw{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2;}
+    .vhl-dot{width:38px;height:38px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:.9rem;background:var(--bg);}
+    .solved .vhl-dot{border-color:var(--amber);color:var(--amber);}
+    .active-tl .vhl-dot{border-color:var(--amber);color:var(--amber);box-shadow:0 0 14px var(--amber-glow);}
+    .locked-tl .vhl-dot{border-color:var(--text-muted);color:var(--text-muted);opacity:.5;}
+    .vhl-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;margin-bottom:2rem;}
+    .vhl-card{text-align:center;}
+    .vhl-pw{position:relative;}
+    .vhl-pol{background:#f0e8d4;padding:.5rem .5rem 2rem;box-shadow:2px 5px 16px rgba(0,0,0,.6);position:relative;cursor:pointer;transition:transform .2s;display:block;text-decoration:none;transform:rotate(-1.5deg);}
+    .vhl-card:nth-child(even) .vhl-pol{transform:rotate(1deg);}
+    .vhl-pol:hover{transform:rotate(0deg) scale(1.04) !important;}
+    .vhl-pi{width:100%;aspect-ratio:3/4;overflow:hidden;position:relative;}
+    .vhl-pi img{width:100%;height:100%;object-fit:cover;display:block;}
+    .locked-card .vhl-pol{filter:brightness(.3);}
+    .vhl-lov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem;z-index:5;pointer-events:none;}
+    .vhl-check{position:absolute;bottom:.4rem;right:.4rem;width:24px;height:24px;background:var(--green);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;z-index:3;}
+    .vhl-cn{font-family:var(--f-mono);font-size:.58rem;color:var(--amber);display:block;margin-top:.6rem;}
+    .vhl-ct{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text);display:block;line-height:1.2;}
+    .vhl-bot{display:flex;align-items:flex-end;justify-content:space-between;}
+    .vhl-leg{display:flex;gap:1.5rem;}
+    .vhl-li{display:flex;align-items:center;gap:.5rem;font-family:var(--f-mono);font-size:.65rem;letter-spacing:.1em;color:var(--text-muted);}
+    .vhl-ld{width:10px;height:10px;border-radius:50%;border:2px solid;flex-shrink:0;}
+    .vhl-note{background:#f0ead8;padding:.8rem 1rem;max-width:220px;box-shadow:2px 4px 12px rgba(0,0,0,.4);transform:rotate(-1.5deg);}
+    .vhl-note p{font-family:var(--f-mono);font-size:.62rem;color:#3a2a12;line-height:1.5;margin-bottom:.5rem;}
+    .vhl-stamp{font-family:var(--f-mono);font-size:.6rem;color:rgba(90,60,20,.6);border:1.5px solid rgba(90,60,20,.4);padding:.15rem .5rem;display:inline-block;transform:rotate(-3deg);}
+  </style>
+</head>
+<body>
+<!-- Minimale top nav zodat gebruikers kunnen navigeren -->
+<nav style="position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(13,11,9,.7);backdrop-filter:blur(4px);border-bottom:1px solid rgba(42,28,14,.5);display:flex;align-items:center;gap:1.5rem;padding:0 2rem;height:48px;">
+  <a href="index.html" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;">
+    <svg width="24" height="24" viewBox="0 0 60 60" fill="none" style="color:#c8851a;"><polygon points="30,4 56,50 4,50" stroke="currentColor" stroke-width="2.5" fill="none"/><ellipse cx="30" cy="37" rx="10" ry="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="30" cy="37" r="3" fill="currentColor"/></svg>
+    <span style="font-family:'Special Elite',cursive;font-size:.85rem;color:#c8851a;letter-spacing:.1em;">P.D.A</span>
+  </a>
+  <a href="dossiers.html"   style="font-family:'VT323',monospace;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#685042;text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent;">Dossiers</a>
+  <a href="verhaallijn.html" style="font-family:'VT323',monospace;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#c8851a;text-decoration:none;padding:.3rem 0;border-bottom:2px solid #c8851a;">Verhaallijn</a>
+  <a href="progressie.html" style="font-family:'VT323',monospace;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#685042;text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent;">Progressie</a>
+  <a href="notities.html"   style="font-family:'VT323',monospace;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#685042;text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent;">Notities</a>
+  <a href="profiel.html"    style="margin-left:auto;font-family:'VT323',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#a08860;padding:.28rem .7rem;border:1px solid #402e10;text-decoration:none;">👤 Profiel ▾</a>
+</nav>
+
+<div class="vhl" style="padding-top:48px;">
+  <div class="vhl-bg"><img src="images/foto-watertoren.png" alt="" onerror="this.style.display='none'"></div>
+  <div class="vhl-c">
+    <div style="margin-bottom:2rem;"><a href="dossiers.html" class="btn-back">← Terug naar Dossiers</a></div>
+    <h1 class="vhl-t">Jouw Verhaal</h1>
+    <p class="vhl-s">Ontdek de waarheid achter Gravity Falls.<br>Elk dossier brengt je dichter bij het mysterie.</p>
+    <div class="vhl-tl">
+      <div class="vhl-tl-line"></div>
+      <div class="vhl-dw solved"><div class="vhl-dot">✓</div></div>
+      <div class="vhl-dw solved"><div class="vhl-dot">✓</div></div>
+      <div class="vhl-dw active-tl"><div class="vhl-dot">○</div></div>
+      <div class="vhl-dw locked-tl"><div class="vhl-dot">🔒</div></div>
+      <div class="vhl-dw locked-tl"><div class="vhl-dot">🔒</div></div>
+    </div>
+    <div class="vhl-cards">
+      <div class="vhl-card"><div class="vhl-pw"><div class="vhl-pol"><div class="vhl-pi img-forest"><img src="images/foto-licht.png" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="vhl-check">✓</div></div></div><span class="vhl-cn">#01 · Voltooid</span><span class="vhl-ct">Het Vreemde Licht</span></div>
+      <div class="vhl-card"><div class="vhl-pw"><div class="vhl-pol" style="transform:rotate(1deg);"><div class="vhl-pi img-cellar"><img src="images/foto-kelder.png" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="vhl-check">✓</div></div></div><span class="vhl-cn">#02 · Voltooid</span><span class="vhl-ct">De Kabbelende Kelder</span></div>
+      <div class="vhl-card"><div class="vhl-pw"><div class="vhl-pol" style="transform:rotate(-1deg);"><div class="vhl-pi img-camp"><img src="images/foto-watertoren.png" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="vhl-check">✓</div></div></div><span class="vhl-cn">#03 · Voltooid</span><span class="vhl-ct">Het Verdwenen Kamp</span></div>
+      <div class="vhl-card locked-card"><div class="vhl-pw"><div class="vhl-pol" style="transform:rotate(.8deg);"><div class="vhl-pi img-symbol"><img src="images/foto-symbool.png" alt="" loading="lazy" onerror="this.style.display='none'"></div></div><div class="vhl-lov">🔒</div></div><span class="vhl-cn">#04 · Vergrendeld</span><span class="vhl-ct">De Code van Bill</span></div>
+      <!-- #05: klikbaar → vergrendeld dossier pagina -->
+      <div class="vhl-card locked-card" style="cursor:pointer;" onclick="window.location.href='vergrendeld.html'">
+        <div class="vhl-pw">
+          <div class="vhl-pol" style="transform:rotate(-1.5deg);">
+            <div class="vhl-pi img-lock"><img src="images/foto-vergrendeld.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+          </div>
+          <div class="vhl-lov">🔒</div>
+        </div>
+        <span class="vhl-cn">#05 · Vergrendeld</span>
+        <span class="vhl-ct">Het Laatste Symbool</span>
+      </div>
+    </div>
+    <div class="vhl-bot">
+      <div class="vhl-leg">
+        <div class="vhl-li"><div class="vhl-ld" style="border-color:var(--green);"></div> Voltooid</div>
+        <div class="vhl-li"><div class="vhl-ld" style="border-color:var(--amber);"></div> Huidig</div>
+        <div class="vhl-li"><div class="vhl-ld" style="border-color:var(--text-muted);"></div> Vergrendeld</div>
+      </div>
+      <div class="vhl-note"><p>Blijf dossiers oplossen om nieuwe verhaalfragmenten te ontgrendelen.</p><span class="vhl-stamp">P.D.A</span></div>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

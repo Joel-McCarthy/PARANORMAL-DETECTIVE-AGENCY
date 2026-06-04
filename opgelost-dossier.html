@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossier #02 Opgelost — P.D.A</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .op{min-height:100vh;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;}
+    .op-bg{position:absolute;inset:0;z-index:0;}
+    .op-bg img{width:100%;height:100%;object-fit:cover;opacity:.1;filter:blur(2px);}
+    .op-ghost{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:flex;align-items:center;}
+    .op-ghost-text{font-family:var(--f-mono);font-size:1.2rem;color:rgba(200,133,26,.07);line-height:2;text-transform:uppercase;letter-spacing:.06em;width:100%;padding:3rem;}
+    .op-nav{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.5rem;}
+    .op-logo{display:flex;align-items:center;gap:.5rem;text-decoration:none;}
+    .op-logo-t{font-family:var(--f-title);font-size:.9rem;color:var(--amber);letter-spacing:.12em;display:block;}
+    .op-logo-s{font-family:var(--f-mono);font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);display:block;}
+    .op-left{position:relative;z-index:1;padding:5rem 2.5rem 3rem;}
+    .op-badge{display:inline-flex;align-items:center;gap:.4rem;background:var(--green);color:#fff;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;padding:.2rem .7rem;margin-bottom:1rem;}
+    .op-num{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.2em;color:var(--amber);display:block;margin-bottom:.3rem;}
+    .op-title{font-family:var(--f-mono);font-size:1.5rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text);margin-bottom:1.2rem;line-height:1.2;}
+    .op-ml{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:.1rem;}
+    .op-mv{font-size:.9rem;color:var(--text-mid);margin-bottom:.7rem;}
+    .op-sl{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);display:block;margin-top:1rem;margin-bottom:.3rem;}
+    .op-sv{font-size:.9rem;color:var(--text-mid);line-height:1.6;}
+    .op-right{position:relative;z-index:1;padding:5rem 2.5rem 3rem;display:flex;align-items:center;justify-content:center;}
+  </style>
+</head>
+<body>
+<div class="op">
+  <div class="op-bg"><img src="images/foto-kelder.png" alt="" onerror="this.style.display='none'"></div>
+  <div class="op-ghost"><div class="op-ghost-text">Dossier #02 — De Kabbelende Kelder — Locatie: Oude kelder Gravity Falls — Juni 1983 — Paranormale activiteit — waterleiding resoneerde met maanlicht — Sommige mysteries willen niet opgelost worden — P.D.A — Onderzocht — Opgelost</div></div>
+  <nav class="op-nav">
+    <a href="index.html" class="op-logo">
+      <svg width="30" height="30" viewBox="0 0 60 60" fill="none"><polygon points="30,4 56,50 4,50" stroke="#c8851a" stroke-width="2.5" fill="none"/><ellipse cx="30" cy="37" rx="10" ry="6.5" stroke="#c8851a" stroke-width="1.8" fill="none"/><circle cx="30" cy="37" r="3" fill="#c8851a"/></svg>
+      <div><span class="op-logo-t">P.D.A</span><span class="op-logo-s">Paranormal Detective Agency</span></div>
+    </a>
+    <a href="dossiers.html" class="btn-back">←</a>
+  </nav>
+  <div class="op-left">
+    <div class="op-badge">✓ Opgelost</div>
+    <span class="op-num">#02</span>
+    <div class="op-title">De Kabbelende<br>Kelder</div>
+    <span class="op-ml">Locatie</span><div class="op-mv">Oude kelder, Gravity Falls</div>
+    <span class="op-ml">Datum</span><div class="op-mv">Juni 1983</div>
+    <span class="op-ml">Type</span><div class="op-mv">Paranormale activiteit</div>
+    <span class="op-sl">Oplossing:</span>
+    <div class="op-sv">Het geluid kwam van een verborgen waterleiding die resoneerde met het maanlicht.</div>
+    <span class="op-sl">Ontdekt verhaalfragment:</span>
+    <div class="op-sv"><em>"Sommige mysteries willen niet opgelost worden..."</em></div>
+    <div style="margin-top:1.5rem;">
+      <a href="verhaallijn.html" class="btn btn-ghost" style="font-size:.72rem;width:100%;justify-content:center;">Bekijk Verhaallijn</a>
+    </div>
+  </div>
+  <div class="op-right">
+    <img src="images/foto-kelder.png" alt="Kelder" loading="lazy"
+      style="width:100%;max-width:380px;display:block;transform:rotate(-2.5deg);filter:drop-shadow(6px 10px 28px rgba(0,0,0,.8));"
+      onerror="this.style.display='none'">
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

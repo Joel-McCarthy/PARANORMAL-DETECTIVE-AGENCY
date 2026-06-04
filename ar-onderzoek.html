@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>AR Onderzoek — P.D.A</title>
+
+  <!-- Three.js + GLTF lader via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #000; overflow: hidden; font-family: 'VT323', monospace; }
+
+    /* Camera feed fullscreen */
+    #cam-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* Three.js canvas over camera */
+    #ar-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Hidden canvas for QR detection */
+    #detect-canvas { display: none; }
+
+    /* Scanning UI overlay */
+    #scan-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Corner brackets */
+    .corner {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      border-color: #c8851a;
+      border-style: solid;
+      border-width: 0;
+      opacity: .7;
+    }
+    .corner.tl { top: 20px; left: 20px; border-top-width: 3px; border-left-width: 3px; }
+    .corner.tr { top: 20px; right: 20px; border-top-width: 3px; border-right-width: 3px; }
+    .corner.bl { bottom: 20px; left: 20px; border-bottom-width: 3px; border-left-width: 3px; }
+    .corner.br { bottom: 20px; right: 20px; border-bottom-width: 3px; border-right-width: 3px; }
+
+    /* Scan status text */
+    #scan-status {
+      position: fixed;
+      top: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'VT323', monospace;
+      font-size: 1rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #c8851a;
+      background: rgba(0,0,0,.6);
+      padding: .3rem 1rem;
+      border: 1px solid rgba(200,133,26,.4);
+      white-space: nowrap;
+    }
+
+    /* Scanning line animatie */
+    #scan-line {
+      position: fixed;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #c8851a, transparent);
+      box-shadow: 0 0 8px #c8851a;
+      animation: scanDown 2.5s ease-in-out infinite;
+      top: 10%;
+    }
+    @keyframes scanDown {
+      0%   { top: 10%; opacity: 1; }
+      50%  { top: 88%; opacity: 1; }
+      100% { top: 10%; opacity: 1; }
+    }
+
+    /* AR reveal paneel */
+    #ar-reveal {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      background: linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,.7) 80%, transparent 100%);
+      padding: 1.5rem 2rem 2rem;
+      transform: translateY(100%);
+      transition: transform .5s ease;
+    }
+    #ar-reveal.visible { transform: translateY(0); }
+
+    #ar-reveal-title {
+      font-family: 'VT323', monospace;
+      font-size: .9rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: #c8851a;
+      display: block;
+      margin-bottom: .4rem;
+    }
+    #ar-reveal-text {
+      font-family: 'VT323', monospace;
+      font-size: 1.1rem;
+      color: #e0c898;
+      line-height: 1.5;
+    }
+
+    /* Back button */
+    #back-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 20;
+      font-family: 'VT323', monospace;
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #685042;
+      padding: .35rem .65rem;
+      border: 1px solid #2a1c0e;
+      border-radius: 2px;
+      background: rgba(0,0,0,.6);
+      text-decoration: none;
+      transition: all .2s;
+    }
+    #back-btn:hover { border-color: #c8851a; color: #c8851a; }
+
+    #qr-badge {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'VT323', monospace;
+      font-size: .8rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #3d6e43;
+      background: rgba(0,0,0,.7);
+      border: 1px solid #3d6e43;
+      padding: .25rem .9rem;
+      display: none;
+    }
+
+    #no-camera {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0d0b09;
+      color: #685042;
+      text-align: center;
+      padding: 2rem;
+    }
+    #no-camera h2 { font-family: 'VT323', monospace; font-size: 1.5rem; letter-spacing: .2em; color: #c8851a; margin-bottom: 1rem; }
+    #no-camera p  { font-family: 'VT323', monospace; font-size: .85rem; letter-spacing: .1em; line-height: 1.6; }
+    #no-camera a  { color: #c8851a; margin-top: 1.5rem; display: inline-block; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+</head>
+<body>
+
+<!-- Camera feed -->
+<video id="cam-video" autoplay playsinline muted></video>
+
+<!-- Three.js AR canvas -->
+<canvas id="ar-canvas"></canvas>
+
+<!-- Hidden QR detection canvas -->
+<canvas id="detect-canvas"></canvas>
+
+<!-- Scanning UI -->
+<div id="scan-ui">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+</div>
+<div id="scan-line"></div>
+<div id="scan-status">Scanning... Richt op QR-code</div>
+<div id="qr-badge">✓ QR Gedetecteerd</div>
+
+<!-- Terug button -->
+<a href="instellingen.html" id="back-btn">← Terug</a>
+
+<!-- AR Reveal paneel -->
+<div id="ar-reveal">
+  <span id="ar-reveal-title">🔺 AR Aanwijzing Onthuld</span>
+  <div id="ar-reveal-text">Het symbool van Bill Cipher...<br>maar wat is zijn plan?</div>
+</div>
+
+<!-- No camera fallback -->
+<div id="no-camera">
+  <h2>Camera Niet Beschikbaar</h2>
+  <p>Geef cameratoestemming om de AR scanner te gebruiken.<br>Probeer de pagina opnieuw te laden.</p>
+  <a href="instellingen.html" style="font-family:'VT323',monospace;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:#c8851a;border:1px solid #c8851a;padding:.4rem 1rem;text-decoration:none;">← Terug naar Instellingen</a>
+</div>
+
+<script>
+// Three.js setup 
+const canvas   = document.getElementById('ar-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor(0x000000, 0);
+
+const scene  = new THREE.Scene();
+const camera3 = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera3.position.set(0, 0, 12);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+scene.add(ambientLight);
+const pointLight = new THREE.PointLight(0xc8851a, 2, 20);
+pointLight.position.set(2, 4, 3);
+scene.add(pointLight);
+const pointLight2 = new THREE.PointLight(0xe8a030, 1, 15);
+pointLight2.position.set(-3, -2, 2);
+scene.add(pointLight2);
+
+let billModel = null;
+let arActive  = false;
+let scanTimer = null;
+
+//  Laad Bill Cipher GLTF model 
+function loadModel() {
+  const loader = new THREE.GLTFLoader();
+  loader.load(
+    'models/bill-cipher.glb',
+    (gltf) => {
+      billModel = gltf.scene;
+
+      // Center model first
+      const box = new THREE.Box3().setFromObject(billModel);
+      const center = box.getCenter(new THREE.Vector3());
+      billModel.position.sub(center);
+
+      // Absolute fixed scale — klein en ver weg
+      billModel.scale.setScalar(0.038);
+      billModel.position.set(0, 0, -8);
+      billModel.userData.baseScale = 0.038;
+      billModel.visible = false;
+
+      scene.add(billModel);
+    },
+    undefined,
+    () => {
+      
+      createFallbackBill();
+    }
+  );
+}
+
+
+function createFallbackBill() {
+  const group = new THREE.Group();
+
+  // Triangle body
+  const triGeo = new THREE.ConeGeometry(0.5, 0.85, 3);
+  const triMat = new THREE.MeshPhongMaterial({
+    color: 0xc8851a,
+    emissive: 0x3a2000,
+    shininess: 80,
+    wireframe: false
+  });
+  const tri = new THREE.Mesh(triGeo, triMat);
+  tri.rotation.y = Math.PI / 6;
+  group.add(tri);
+
+  // Eye (sphere)
+  const eyeGeo = new THREE.SphereGeometry(0.13, 16, 16);
+  const eyeMat = new THREE.MeshPhongMaterial({ color: 0x111111, emissive: 0x000000 });
+  const eye = new THREE.Mesh(eyeGeo, eyeMat);
+  eye.position.set(0, 0.08, 0.38);
+  group.add(eye);
+
+  // Pupil
+  const pupilGeo = new THREE.SphereGeometry(0.05, 8, 8);
+  const pupilMat = new THREE.MeshPhongMaterial({ color: 0x000000, emissive: 0x000000 });
+  const pupil = new THREE.Mesh(pupilGeo, pupilMat);
+  pupil.position.set(0, 0.08, 0.5);
+  group.add(pupil);
+
+  // Particles around model
+  const particleGeo = new THREE.BufferGeometry();
+  const pCount = 80;
+  const pPositions = new Float32Array(pCount * 3);
+  for (let i = 0; i < pCount; i++) {
+    pPositions[i * 3]     = (Math.random() - 0.5) * 6;
+    pPositions[i * 3 + 1] = (Math.random() - 0.5) * 6;
+    pPositions[i * 3 + 2] = (Math.random() - 0.5) * 6;
+  }
+  particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+  const particleMat = new THREE.PointsMaterial({ color: 0xc8851a, size: 0.05, transparent: true, opacity: 0.7 });
+  const particles = new THREE.Points(particleGeo, particleMat);
+  group.add(particles);
+
+  group.visible = false;
+  group.position.set(0, 0, -6);
+  scene.add(group);
+  billModel = group;
+}
+
+// ─── Reveal AR model ──────────────────────────────────────────────────────────
+function revealAR() {
+  if (arActive) return;
+  arActive = true;
+
+  document.getElementById('scan-status').textContent = '🔺 Bill Cipher Gedetecteerd';
+  document.getElementById('scan-status').style.color = '#c8851a';
+  document.getElementById('qr-badge').style.display = 'block';
+  document.getElementById('scan-line').style.display = 'none';
+
+  if (billModel) {
+    billModel.visible = true;
+    // Entrance animation
+    const target = billModel.userData.baseScale || 0.038;
+    billModel.scale.setScalar(0.001);
+    let t = 0;
+    const grow = setInterval(() => {
+      t += 0.05;
+      const s = Math.min(target, t * t * 3 * target);
+      billModel.scale.setScalar(s);
+      if (s >= target) clearInterval(grow);
+    }, 16);
+  }
+
+  // Laat paneel zien
+  setTimeout(() => {
+    document.getElementById('ar-reveal').classList.add('visible');
+  }, 600);
+}
+
+// Render loop
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  if (billModel && billModel.visible) {
+    billModel.rotation.y = t * 1.8;
+    billModel.position.y = Math.sin(t * 1.2) * 0.15;
+  }
+  renderer.render(scene, camera3);
+}
+animate();
+
+// ─── Camera + QR detection ────────────────────────────────────────────────────
+const video    = document.getElementById('cam-video');
+const detCanvas = document.getElementById('detect-canvas');
+const detCtx   = detCanvas.getContext('2d');
+
+async function startCamera() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
+    });
+    video.srcObject = stream;
+    video.addEventListener('loadedmetadata', () => {
+      detCanvas.width  = video.videoWidth  || 640;
+      detCanvas.height = video.videoHeight || 480;
+      detectMotion();
+      // Auto-trigger na 3 seconden als er nog geen beweging was
+      scanTimer = setTimeout(() => {
+        if (!arActive) revealAR();
+      }, 3000);
+    });
+  } catch (err) {
+    document.getElementById('no-camera').style.display = 'flex';
+    // Still auto-trigger AR in demo mode after 3s
+    setTimeout(revealAR, 3000);
+  }
+}
+
+// ─── Bewegingsdetectie ───────────────────────────────────────────────────────
+let prevFrame = null;
+const MOTION_THRESHOLD = 30;   // pixelverschil om als beweging te tellen
+const MOTION_MIN_PCT   = 0.5; // minimaal 4% van pixels moet bewegen
+
+function detectMotion() {
+  if (arActive) return;
+  try {
+    const w = detCanvas.width;
+    const h = detCanvas.height;
+    detCtx.drawImage(video, 0, 0, w, h);
+    const current = detCtx.getImageData(0, 0, w, h).data;
+
+    if (prevFrame) {
+      let changed = 0;
+      const total = w * h;
+      for (let i = 0; i < current.length; i += 16) { // elke 4e pixel voor snelheid
+        const diff = Math.abs(current[i] - prevFrame[i])
+                   + Math.abs(current[i+1] - prevFrame[i+1])
+                   + Math.abs(current[i+2] - prevFrame[i+2]);
+        if (diff > MOTION_THRESHOLD) changed++;
+      }
+      if (changed / (total / 4) > MOTION_MIN_PCT) {
+        clearTimeout(scanTimer);
+        revealAR();
+        return;
+      }
+    }
+    prevFrame = new Uint8ClampedArray(current);
+  } catch (e) {}
+  requestAnimationFrame(detectMotion);
+}
+
+// ─── Window resize ────────────────────────────────────────────────────────────
+window.addEventListener('resize', () => {
+  camera3.aspect = window.innerWidth / window.innerHeight;
+  camera3.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+loadModel();
+startCamera();
+</script>
+</body>
+</html>

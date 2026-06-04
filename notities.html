@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notities — P.D.A</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .nt{display:grid;grid-template-columns:185px 1fr;min-height:calc(100vh - 60px);}
+    .nt-sb{background:var(--bg-sidebar);border-right:1px solid var(--border);padding:1.2rem 1rem;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;display:flex;flex-direction:column;}
+    .nt-sbt{font-family:var(--f-mono);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);padding-bottom:.6rem;border-bottom:1px solid var(--border);margin-bottom:.7rem;display:block;}
+    .nt-f{display:flex;align-items:center;gap:.5rem;padding:.42rem .4rem;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.07em;color:var(--text-muted);cursor:pointer;border-radius:2px;transition:all var(--ease);border:1px solid transparent;}
+    .nt-f:hover{color:var(--amber);background:var(--amber-dim);}
+    .nt-f.active{color:var(--amber);background:var(--amber-glow);border-color:var(--border);}
+    .nt-hw{background:var(--paper-bg);padding:.8rem;margin-top:auto;transform:rotate(-1.5deg);box-shadow:2px 3px 10px rgba(0,0,0,.4);font-family:var(--f-body);font-style:italic;font-size:.85rem;color:#2a1a08;line-height:1.5;}
+    .jw{display:grid;grid-template-columns:1fr 16px 1fr;background:#d0c0a0;min-height:calc(100vh - 60px);}
+    .jp{background-color:#d8c8a8;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.025) 2px,rgba(0,0,0,.025) 3px),linear-gradient(160deg,rgba(255,255,255,.08) 0%,rgba(0,0,0,.06) 100%);padding:1.8rem 2rem 2rem;}
+    .jpr{padding:1.8rem 2rem 2rem;}
+    .js{background:linear-gradient(to right,#7a6040,#9a8060,#7a6040);display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:.8rem 0;}
+    .jr{width:11px;height:11px;border-radius:50%;border:2px solid #5a4020;background:#7a6040;flex-shrink:0;}
+    .jt{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#4a3018;margin-bottom:1.2rem;padding-bottom:.4rem;border-bottom:2px solid rgba(90,58,24,.3);display:block;}
+    .jpg{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .jp-pol{background:#f0e8d4;padding:.45rem .45rem 1.6rem;box-shadow:2px 4px 12px rgba(0,0,0,.3);position:relative;cursor:pointer;transition:transform .2s;}
+    .jp-pol:nth-child(odd){transform:rotate(-1.5deg);}
+    .jp-pol:nth-child(even){transform:rotate(1deg);}
+    .jp-pol:hover{transform:rotate(0deg) scale(1.03)!important;z-index:5;}
+    .jp-img{width:100%;aspect-ratio:1;overflow:hidden;position:relative;}
+    .jp-img img{width:100%;height:100%;object-fit:cover;display:block;}
+    .jp-img .img-placeholder{width:100%;height:100%;}
+    .jp-lbl{font-family:var(--f-mono);font-size:.58rem;color:#3a2a10;text-align:center;padding-top:.35rem;line-height:1.4;}
+    .jconn{display:flex;flex-direction:column;align-items:center;gap:0;}
+    .jconn-pol{background:#f0e8d4;padding:.45rem .45rem 1.4rem;box-shadow:2px 4px 12px rgba(0,0,0,.3);max-width:175px;width:100%;}
+    .jconn-img{width:100%;aspect-ratio:4/3;overflow:hidden;}
+    .jconn-img img{width:100%;height:100%;object-fit:cover;display:block;}
+    .jconn-img .img-placeholder{width:100%;height:100%;}
+    .jstr{width:2px;height:50px;background:rgba(180,30,20,.7);margin:0 auto;}
+    .jnote{font-family:var(--f-body);font-style:italic;font-size:.9rem;color:#3a2a12;margin-top:1.5rem;line-height:1.65;}
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="index.html" class="nav-logo">
+    <svg class="pda-emblem-sm" viewBox="0 0 60 60" fill="none"><polygon points="30,4 56,50 4,50" stroke="currentColor" stroke-width="2.5" fill="none"/><ellipse cx="30" cy="37" rx="10" ry="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="30" cy="37" r="3" fill="currentColor"/></svg>
+    <div class="nav-logo-text"><span class="nav-logo-title">P.D.A</span><span class="nav-logo-sub">Paranormal Detective Agency</span></div>
+  </a>
+  <nav>
+    <a href="dossiers.html">Dossiers</a>
+    <a href="verhaallijn.html">Verhaallijn</a>
+    <a href="progressie.html">Progressie</a>
+    <a href="notities.html" class="active">Notities</a>
+  </nav>
+  <div class="nav-actions">
+    <a href="#" class="nav-bell"></a>
+    <a href="profiel.html" class="nav-profile-btn">👤 Profiel ▾</a>
+  </div>
+</nav>
+<div class="nt">
+  <aside class="nt-sb">
+    <span class="nt-sbt">Alle Notities</span>
+    <div class="nt-f active">📌 Aanwijzingen</div>
+    <div class="nt-f">👤 Personen</div>
+    <div class="nt-f">🔣 Symbolen</div>
+    <div class="nt-f">📍 Locaties</div>
+    <div class="nt-f">📝 Eigen notities</div>
+    <div class="nt-hw">"Waarheid ligt<br>achter de details."<br><br>— Agent McG.</div>
+  </aside>
+  <div class="jw">
+    <div class="jp">
+      <span class="jt">Ontdekte Aanwijzingen</span>
+      <div class="jpg">
+        <div class="jp-pol"><div class="jp-img img-cellar"><img src="images/foto-kelder.png" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="jp-lbl">Kabbelende kelder:<br>vreemd geluid</div></div>
+        <div class="jp-pol"><div class="jp-img img-symbol"><img src="images/foto-symbool.png" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="jp-lbl">Dit symbool komt<br>meerdere keren terug</div></div>
+        <div class="jp-pol"><div class="jp-img img-forest"><img src="images/foto-watertoren.png" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="jp-lbl">Gravity Falls<br>watertoren</div></div>
+        <div class="jp-pol"><div class="jp-img img-symbol"><img src="images/foto-cipher.png" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="jp-lbl">Code fragment<br>nog niet opgelost</div></div>
+      </div>
+    </div>
+    <div class="js"><div class="jr"></div><div class="jr"></div><div class="jr"></div><div class="jr"></div><div class="jr"></div><div class="jr"></div><div class="jr"></div><div class="jr"></div><div class="jr"></div></div>
+    <div class="jp jpr">
+      <span class="jt">Verbonden Aanwijzingen</span>
+      <div class="jconn">
+        <div class="jconn-pol"><div class="jconn-img img-forest"><img src="images/foto-watertoren.png" alt="" loading="lazy" onerror="this.style.display='none'"></div></div>
+        <div class="jstr"></div>
+        <div class="jconn-pol" style="transform:rotate(2deg);"><div class="jconn-img img-symbol"><img src="images/foto-symbool.png" alt="" loading="lazy" onerror="this.style.display='none'"></div></div>
+      </div>
+      <div class="jnote">Het lijkt erop dat het symbool verbonden is met de watertoren... maar wat betekent het?</div>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

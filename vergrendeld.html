@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vergrendeld Dossier #05 — P.D.A</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .vl-nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.5rem;z-index:10;background:rgba(13,11,9,.8);}
+    .vl-logo{display:flex;align-items:center;gap:.5rem;text-decoration:none;}
+    .vl-logo-t{font-family:var(--f-title);font-size:.9rem;color:var(--amber);letter-spacing:.12em;}
+    .vl-logo-s{font-family:var(--f-mono);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);}
+    .vl-hamburger{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:4px;}
+    .vl-hamburger span{display:block;width:22px;height:2px;background:var(--amber);}
+    .vl-page{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:5rem 2rem 2rem;text-align:center;}
+    .vl-img{width:280px;max-width:80vw;margin-bottom:2rem;}
+    .vl-img img{width:100%;display:block;}
+    .vl-btns{display:flex;gap:1rem;margin-bottom:1.2rem;flex-wrap:wrap;justify-content:center;}
+    .vl-req{font-family:var(--f-mono);font-size:.75rem;color:var(--text-muted);font-style:italic;line-height:1.6;}
+  </style>
+</head>
+<body>
+<nav class="vl-nav">
+  <a href="index.html" class="vl-logo">
+    <svg width="32" height="32" viewBox="0 0 60 60" fill="none"><polygon points="30,4 56,50 4,50" stroke="#c8851a" stroke-width="2.5" fill="none"/><ellipse cx="30" cy="37" rx="10" ry="6.5" stroke="#c8851a" stroke-width="1.8" fill="none"/><circle cx="30" cy="37" r="3" fill="#c8851a"/></svg>
+    <div><span class="vl-logo-t">P.D.A</span><br><span class="vl-logo-s">Paranormal Detective Agency</span></div>
+  </a>
+  <button class="vl-hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="vl-page">
+  <div class="vl-img">
+    <img src="images/foto-vergrendeld.png" alt="Vergrendeld Dossier" onerror="this.style.display='none'">
+  </div>
+  <div class="vl-btns">
+    <a href="verhaallijn.html" class="btn btn-primary">Bekijk Vereisten</a>
+    <a href="dossiers.html" class="btn btn-ghost">Terug naar Dossiers</a>
+  </div>
+  <p class="vl-req">Los eerst dossier #04 op<br>om toegang te krijgen.</p>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
